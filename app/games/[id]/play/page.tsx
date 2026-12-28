@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import { GamePlayer } from "@/components/game-player";
+import { PlayerFallback } from "@/components/route-fallbacks";
 import { GAMES, getGame } from "@/lib/games";
 
 export function generateStaticParams() {
@@ -16,14 +18,20 @@ export async function generateMetadata({
   return { title: `Playing ${game.title}`, description: game.short };
 }
 
-export default async function PlayPage({ params }: PageProps<"/games/[id]/play">) {
+export default function PlayPage({ params }: PageProps<"/games/[id]/play">) {
+  return (
+    <main className="av-main">
+      <Suspense fallback={<PlayerFallback />}>
+        <Player params={params} />
+      </Suspense>
+    </main>
+  );
+}
+
+async function Player({ params }: Pick<PageProps<"/games/[id]/play">, "params">) {
   const { id } = await params;
   const game = getGame(id);
   if (!game) notFound();
 
-  return (
-    <main className="av-main">
-      <GamePlayer id={game.id} title={game.title} />
-    </main>
-  );
+  return <GamePlayer id={game.id} title={game.title} />;
 }
