@@ -12,26 +12,6 @@
           }
         ]
       }
-    ],
-    "Stop": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "afplay \"/Users/davicho/Documents/Dev/Recursos_claude/claudecode-finished.mp3\" >/dev/null 2>&1 &"
-          }
-        ]
-      }
-    ],
-    "Notification": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "afplay \"/Users/davicho/Documents/Dev/Recursos_claude/claudecode-finished.mp3\" >/dev/null 2>&1 &"
-          }
-        ]
-      }
     ]
   }
 }
