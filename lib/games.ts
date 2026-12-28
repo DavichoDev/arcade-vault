@@ -79,7 +79,7 @@ export const GAMES: Game[] = [
     plays: "18.0K",
   },
   {
-    id: "rocks",
+    id: "asteroids",
     title: "ROCKS",
     short: "Pulverize asteroids in zero gravity.",
     long: "Your triangular ship drifts in absolute vacuum. Shoot and rotate to split rocks into ever smaller fragments. Watch out for UFOs on the horizon.",
